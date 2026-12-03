@@ -1,0 +1,80 @@
+/* Section « Fonctions » animée : le téléphone reste fixe pendant le défilement
+   et son écran change à chaque fonction. Sans JavaScript, tout s'affiche à la suite. */
+
+.story { padding: 0 1.25rem; }
+/* Titre de la section, dans la partie fixe : titre, liste et téléphone tiennent sur un écran */
+.story__head { width: 100%; display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.5rem; }
+.story__head h2 { margin: 0; font-family: var(--title); font-weight: 700; font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; }
+.story__head p { margin: 0; font-size: 1.0625rem; color: var(--text-2); }
+.story__track { position: relative; }
+.story__sticky { padding: 4rem 0; }
+.story__grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 4rem; align-items: center; }
+
+/* Liste des fonctions */
+.story__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; counter-reset: step; }
+.story__step { border-radius: 20px; }
+.story__btn { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1rem 1.25rem; border-radius: 20px; cursor: pointer; }
+.story__btn:focus-visible { outline: 3px solid var(--slate); outline-offset: 2px; }
+.story__num { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 999px; display: grid; place-items: center; font-family: var(--display); font-size: 1.125rem; background: #E4E4E5; color: var(--text-2); transition: background .35s, color .35s; }
+.story__step h3 { margin: 0;  font-family: var(--title); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.2; color: #8795A0; transition: color .35s; }
+.story__body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s ease, opacity .35s ease; }
+.story__body > div { overflow: hidden; }
+.story__body p { margin: 0; padding: 0 1.25rem 1.25rem 4.5rem; color: var(--text-2); font-size: 1.0625rem; max-width: 34rem; }
+.story__tag { display: inline-block; margin-left: .375rem; padding: .05rem .5rem; border-radius: 999px; background: var(--slate); color: var(--lime); font-size: .75rem; font-weight: 800; vertical-align: .1em; }
+.story__step.is-active { background: var(--card); box-shadow: 0 10px 30px rgba(34, 48, 58, .08); }
+.story__step.is-active h3 { color: var(--ink); }
+.story__step.is-active .story__num { background: var(--lime); color: var(--ink); }
+
+/* Téléphone */
+/* le téléphone tient toujours en entier dans la hauteur de l'écran */
+/* le téléphone tient en entier sous le titre (environ 9 rem de titre et de marges) */
+.story__phone { position: relative; width: min(100%, 360px, calc((100svh - 11rem) * 0.46)); justify-self: center; }
+.story__phone .phone { position: relative; width: 100%; }
+/* clip-path en plus de overflow:hidden : sans lui, Safari et Chrome laissent dépasser les coins carrés
+   des captures pendant le fondu (elles sont agrandies et sur leur propre calque) */
+.story__screens { position: relative; aspect-ratio: 1170 / 2532; border-radius: 13.8cqw; overflow: hidden; clip-path: inset(0 round 13.8cqw); background: #050607; }
+.story__screens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .5s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.story__screens img.is-active { opacity: 1; transform: none; }
+.story__dots { display: none; }
+
+.story__more { max-width: var(--wrap); margin: 0 auto; padding: 0 0 6rem; display: flex; gap: .75rem; align-items: flex-start; color: var(--text-2); }
+.story__more strong { color: var(--ink); }
+
+/* Sans JavaScript : toutes les descriptions visibles, premier écran affiché */
+.story:not(.is-ready) .story__screens img:first-child { opacity: 1; transform: none; }
+
+/* ---------- Avec JavaScript : section épinglée ---------- */
+.story.is-ready .story__track { height: calc(var(--steps) * 75svh + 100svh); }
+.story.is-ready .story__sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem 0; }
+.story.is-ready .story__step:not(.is-active) .story__body { grid-template-rows: 0fr; opacity: 0; }
+
+/* Téléphone et tablette en portrait : le téléphone en haut, la fonction active en dessous */
+@media (max-width: 820px) {
+  .story { padding-top: 4rem; }
+  .story__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .story__phone { max-width: 260px; }
+  .story.is-ready .story__grid { gap: 1.25rem; }
+  /* largeur déduite de la hauteur voulue (environ 52 % de l'écran) */
+  .story.is-ready .story__phone { order: -1; width: min(250px, 21svh); }
+  /* laisse la place au bouton App Store flottant, en bas de l'écran */
+  .story.is-ready .story__sticky { padding-bottom: 5.5rem; }
+  .story__head { margin-bottom: 1rem; text-align: center; }
+  .story__head h2 { font-size: 1.5rem; }
+  .story__head p { font-size: .9375rem; }
+  /* les fonctions sont empilées dans la même case : la plus longue fixe la hauteur */
+  .story.is-ready .story__steps { display: grid; }
+  .story.is-ready .story__step { grid-area: 1 / 1; opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .35s; pointer-events: none; background: none; box-shadow: none; }
+  .story.is-ready .story__step.is-active { opacity: 1; transform: none; pointer-events: auto; }
+  .story.is-ready .story__btn { padding: 0 0 .5rem; justify-content: center; cursor: default; }
+  .story.is-ready .story__body p { padding: 0; text-align: center; margin: 0 auto; font-size: 1rem; max-width: 30rem; }
+  /* sur téléphone, les descriptions inactives gardent leur place (sinon la hauteur saute) */
+  .story.is-ready .story__step:not(.is-active) .story__body { grid-template-rows: 1fr; }
+  .story.is-ready .story__dots { display: flex; justify-content: center; gap: .5rem; padding-top: .75rem; }
+  .story__dots button { all: unset; width: 8px; height: 8px; border-radius: 999px; background: #C4C8CA; cursor: pointer; transition: width .3s, background .3s; }
+  .story__dots button.is-active { width: 24px; background: var(--slate); }
+  .story__more { padding: 0 0 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story *, .story *::before { transition: none !important; }
+}

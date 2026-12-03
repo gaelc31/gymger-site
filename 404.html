@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable · Gymger</title>
+<meta name="description" content="Page introuvable.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#22303A">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=20">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header site-header--slim">
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav__logo" href="/" aria-label="Gymger, accueil"><img src="/assets/img/gymger-logo.png" alt="Gymger" width="126" height="30"></a>
+      <div class="nav__links">
+        <a href="/#fonctions">Fonctions</a>
+        <a href="/#premium">Premium</a>
+        <a href="/support.html">Assistance</a>
+        <a class="nav__cta" href="https://apps.apple.com/fr/app/gymger/id6821023599">Télécharger</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="doc" id="contenu">
+  <!-- Lien de profil gymger.app/@pseudo ouvert hors de l'app (Gymger pas installé, ou ordinateur).
+       Sur iPhone avec Gymger, le lien s'ouvre directement dans l'app grâce à .well-known/apple-app-site-association. -->
+  <article class="doc__inner" id="profil" hidden style="text-align:center">
+    <img src="/assets/img/icone-176.png" alt="" width="88" height="88" style="width:88px;height:88px;border-radius:20px;margin:0 auto 1.25rem">
+    <h1 id="pseudo" style="overflow-wrap:anywhere">@pseudo</h1>
+    <p>est sur Gymger, le suivi de musculation avec surcharge progressive.</p>
+    <p class="maj">Sur iPhone, avec Gymger installé, ce lien ouvre directement son profil dans l'app.</p>
+    <a class="store" href="https://apps.apple.com/fr/app/gymger/id6821023599" aria-label="Télécharger Gymger dans l'App Store" style="margin-top:.5rem">
+      <small>Télécharger dans</small>
+      <strong>l'App Store</strong>
+    </a>
+  </article>
+  <article class="doc__inner" id="introuvable">
+    <h1>Page introuvable</h1>
+    <p class="maj">Erreur 404</p>
+    <p>Cette page n'existe pas ou a été déplacée.</p>
+    <p><a href="/">Retour à l'accueil de Gymger</a></p>
+  </article>
+</main>
+<script>
+  var profil = location.pathname.match(/^\/@([a-z0-9._]{3,20})\/?$/i);
+  if (profil) {
+    var pseudo = "@" + profil[1].toLowerCase();
+    document.getElementById("introuvable").hidden = true;
+    document.getElementById("profil").hidden = false;
+    document.getElementById("pseudo").textContent = pseudo;
+    document.title = pseudo + " · Gymger";
+  }
+</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__brand">
+      <img src="/assets/img/gymger-logo.png" alt="Gymger" width="101" height="24">
+      <a href="mailto:contact@gymger.fr">contact@gymger.fr</a>
+      <small>© 2026 Gymger</small>
+    </div>
+    <nav aria-label="Informations">
+      <a href="/support.html">Assistance</a>
+      <a href="/confidentialite.html">Confidentialité</a>
+      <a href="/conditions.html">Conditions d'utilisation</a>
+      <a href="/mentions-legales.html">Mentions légales</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

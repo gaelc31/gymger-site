@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4BDH97842P.com.gaelc31.elevy"],
+        "components": [
+          { "/": "/@*", "comment": "Profil d'un membre : gymger.app/@pseudo s'ouvre dans l'app" }
+        ]
+      }
+    ]
+  }
+}
