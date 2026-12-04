@@ -69,9 +69,10 @@
   .story.is-ready .story__body p { padding: 0; text-align: center; margin: 0 auto; font-size: 1rem; max-width: 30rem; }
   /* sur téléphone, les descriptions inactives gardent leur place (sinon la hauteur saute) */
   .story.is-ready .story__step:not(.is-active) .story__body { grid-template-rows: 1fr; }
-  .story.is-ready .story__dots { display: flex; justify-content: center; gap: .5rem; padding-top: .75rem; }
-  .story__dots button { all: unset; width: 8px; height: 8px; border-radius: 999px; background: #C4C8CA; cursor: pointer; transition: width .3s, background .3s; }
-  .story__dots button.is-active { width: 24px; background: var(--slate); }
+  /* points de progression à la verticale, le long du bord droit (le défilement est vertical) */
+  .story.is-ready .story__dots { display: flex; flex-direction: column; align-items: center; gap: .5rem; position: absolute; right: .875rem; top: 50%; transform: translateY(-50%); }
+  .story__dots button { all: unset; width: 8px; height: 8px; border-radius: 999px; background: #C4C8CA; cursor: pointer; transition: height .3s, background .3s; }
+  .story__dots button.is-active { height: 24px; background: var(--slate); }
   .story__more { padding: 0 0 4rem; }
 }
 
