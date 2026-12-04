@@ -17,7 +17,7 @@
 .feed__screen { position: relative; aspect-ratio: 1170 / 2532; border-radius: 13.8cqw; overflow: hidden; clip-path: inset(0 round 13.8cqw); background: #F2F3F4; }
 /* zone qui défile : sous l'en-tête (308 px sur 2532 de la capture) */
 .feed__viewport { position: absolute; left: 0; right: 0; top: 12.164%; bottom: 0; overflow: hidden; }
-.feed__track { display: flex; flex-direction: column; animation: feed-scroll 14s cubic-bezier(.65, 0, .35, 1) infinite; will-change: transform; }
+.feed__track { display: flex; flex-direction: column; animation: feed-scroll 9s cubic-bezier(.65, 0, .35, 1) infinite; will-change: transform; }
 /* annule le style des captures plein écran (.phone__body img) pour les morceaux du fil */
 .feed__screen img { aspect-ratio: auto; border-radius: 0; height: auto; }
 .feed__screen .feed__track img { width: 100%; display: block; }
@@ -26,7 +26,7 @@
 .feed__screen .feed__bar { position: absolute; left: 4.957%; width: 90.085%; bottom: 2.37%; z-index: 2; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .08)); }
 
 /* Version de l'accroche (téléphone arrière) : mêmes arrêts, deux fois plus vite */
-.feed__track--fast { animation-duration: 10s; }
+.feed__track--fast { animation-duration: 7s; }
 
 /* Arrêts en haut de chaque publication : 0, 2008 et 4015 px sur une bande de 5941 px, posée 2 fois
    (ordre : les deux filles, la casquette et la serviette violette, puis v100) */
