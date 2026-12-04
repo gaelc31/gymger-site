@@ -24,7 +24,6 @@
 .feed__screen .feed__head { position: absolute; top: 0; left: 0; width: 100%; z-index: 2; }
 /* barre d'onglets : x 58, y 2278, 1054 × 194 sur la capture 1170 × 2532 */
 .feed__screen .feed__bar { position: absolute; left: 4.957%; width: 90.085%; bottom: 2.37%; z-index: 2; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .08)); }
-.feed__phone:hover .feed__track { animation-play-state: paused; }
 
 /* Version de l'accroche (téléphone arrière) : mêmes arrêts, deux fois plus vite */
 .feed__track--fast { animation-duration: 10s; }
