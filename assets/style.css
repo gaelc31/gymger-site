@@ -73,18 +73,17 @@ a:hover { color: #1E425C; }
 @media (max-width: 640px) { .hero__text { padding-bottom: 1rem; } }
 
 /* Bouton App Store (à remplacer par le badge officiel d'Apple, voir README) */
-.store { display: inline-flex; flex-direction: column; justify-content: center; background: #000; color: #FFF; text-decoration: none; border: 1px solid #A6A6A6; border-radius: 12px; padding: .5rem 1.25rem; min-height: 56px; line-height: 1.15; }
-.store:hover { color: #FFF; background: #111; }
-.store small { font-size: .75rem; font-weight: 600; }
-.store strong { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
+/* Badge officiel « Télécharger dans l'App Store » (fichier Apple, non modifié). Hauteur 56 px, jamais moins de 40 px. */
+.store { display: inline-block; line-height: 0; border-radius: 10px; }
+.store img { display: block; height: 56px; width: auto; max-width: none; aspect-ratio: 126.5 / 40; }
+/* le bandeau final stylise ses images en icône 88 × 88 : le badge garde ses proportions */
+.final__box .store img { width: auto; height: 56px; border-radius: 0; }
+.store:hover img { filter: brightness(1.15); }
 
 /* Bouton App Store flottant, en bas à gauche (affiché par assets/site.js) */
-.store--float { position: fixed; z-index: 20; left: max(1.25rem, env(safe-area-inset-left)); bottom: max(1.25rem, env(safe-area-inset-bottom)); flex-direction: row; align-items: center; gap: .75rem; padding: .5rem 1.125rem .5rem .5rem; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.28); opacity: 0; transform: translateY(24px) scale(.96); visibility: hidden; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s; }
+.store--float { position: fixed; z-index: 20; left: max(1.25rem, env(safe-area-inset-left)); bottom: max(1.25rem, env(safe-area-inset-bottom)); border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.28); opacity: 0; transform: translateY(24px) scale(.96); visibility: hidden; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s; }
 .store--float.is-visible { opacity: 1; transform: none; visibility: visible; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s; }
-.store--float img { width: 36px; height: 36px; border-radius: 9px; }
-.store--float span { display: flex; flex-direction: column; }
-.store--float small { font-size: .6875rem; }
-.store--float strong { font-size: 1.125rem; }
+.store--float img { height: 48px; }
 @media (prefers-reduced-motion: reduce) { .store--float, .store--float.is-visible { transition: none; } }
 
 /* Téléphones */

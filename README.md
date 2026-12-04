@@ -31,9 +31,9 @@ puis ouvrir http://127.0.0.1:8642.
 
 ## À compléter avant la mise en ligne
 
-1. **Mentions légales** : statut et SIRET, adresse postale, téléphone (surlignés en jaune dans `mentions-legales.html`). Ce sont aussi les coordonnées de commerçant demandées par le DSA.
+1. **Mentions légales** : fait le 2026-12-04, SIRET 132 632 688 00017 seul (adresse et téléphone retirés à la demande).
 2. **Lien App Store** : fait le 2026-12-03, https://apps.apple.com/fr/app/gymger/id6821023599 (3 boutons + bannière Safari `apple-itunes-app`).
-3. **Badge App Store** : le bouton noir actuel est une imitation. Télécharger le badge officiel français sur https://developer.apple.com/fr/app-store/marketing/guidelines/ et le mettre à la place (Apple demande de ne pas le modifier).
+3. **Badge App Store** : fait le 2026-12-04, badge officiel français `assets/img/badge-app-store-fr.svg` (toolbox.marketingtools.apple.com), non modifié.
 4. **Relire `conditions.html`**, de préférence par une personne compétente en droit.
 
 ## En ligne : gymger.app (GitHub Pages, gratuit)
